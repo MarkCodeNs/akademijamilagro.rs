@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="sr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akademija Milagro — Salon lepote &amp; edukacije | Novi Sad</title>
+  <meta name="description" content="Akademija Milagro Novi Sad (Sime Šolaje 11) — Salon lepote i sertifikovane beauty edukacije. Zakazivanje putem BloomMarks aplikacije." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0D1117;
+      --bg-surface: #141B24;
+      --bg-card: rgba(25, 34, 46, 0.72);
+      --gold: #D4AF6A;
+      --gold-light: #F3DCAA;
+      --gold-glow: rgba(212, 175, 106, 0.35);
+      --rose: #F6C6BE;
+      --slate: #2D3E4A;
+      --text-main: #F8F6F2;
+      --text-muted: #A6B0BD;
+      --border-glass: rgba(212, 175, 106, 0.22);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Spotlight / Lantern Effect */
+    #lantern-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(520px circle at var(--x, 50%) var(--y, 30%), rgba(212, 175, 106, 0.13), transparent 70%);
+      transition: background 0.12s ease-out;
+    }
+
+    /* Floating Lantern Particles */
+    .lantern-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatLantern 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; top: 8%; left: -6%; background: rgba(212, 175, 106, 0.14); }
+    .orb-2 { width: 420px; height: 420px; bottom: 12%; right: -8%; background: rgba(246, 198, 190, 0.10); animation-delay: -5s; }
+
+    @keyframes floatLantern {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+      100% { transform: translate(35px, -45px) scale(1.12); opacity: 1; }
+    }
+
+    /* Glassmorphism Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(13, 17, 23, 0.82);
+      border-bottom: 1px solid var(--border-glass);
+    }
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    .brand-logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 18px var(--gold-glow);
+      background: #FAF8F5;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand:hover .brand-logo-box { transform: rotate(12deg) scale(1.06); }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .brand-title { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700; letter-spacing: 0.04em; color: var(--gold-light); line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-muted); }
+
+    nav.desktop-nav { display: flex; align-items: center; gap: 1.5rem; }
+    nav.desktop-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      position: relative;
+      padding: 0.25rem 0;
+      transition: color 0.25s;
+    }
+    nav.desktop-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 1.5px;
+      background: linear-gradient(90deg, var(--gold), var(--rose));
+      transition: width 0.3s ease;
+    }
+    nav.desktop-nav a:hover { color: var(--gold-light); }
+    nav.desktop-nav a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+
+    /* Magnetic & Shimmer Buttons */
+    .btn-magnetic {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.78rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #E6C786 0%, #C59B48 50%, #F2D89E 100%);
+      color: #11161D;
+      box-shadow: 0 8px 25px rgba(212, 175, 106, 0.28);
+    }
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -120%;
+      width: 70%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.65), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.65s ease;
+    }
+    .btn-gold:hover::before { left: 160%; }
+    .btn-gold:hover { box-shadow: 0 12px 34px rgba(212, 175, 106, 0.48); }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 106, 0.12);
+      color: var(--gold-light);
+    }
+
+    /* Ripple Effect on Click */
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: scale(0);
+      animation: rippleAnim 0.65s linear;
+      pointer-events: none;
+    }
+    @keyframes rippleAnim {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    section { padding: 5.5rem 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      background: rgba(212, 175, 106, 0.1);
+      border: 1px solid rgba(212, 175, 106, 0.28);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+    }
+    .lantern-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 10px var(--gold), 0 0 20px var(--gold);
+      animation: pulseLantern 2s infinite ease-in-out;
+    }
+    @keyframes pulseLantern {
+      0%, 100% { transform: scale(0.9); opacity: 0.65; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.15; }
+    h1 { font-size: clamp(2.6rem, 5vw, 4.3rem); color: var(--text-main); }
+    h1 span { color: var(--gold-light); font-style: italic; }
+    h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 0.85rem; }
+    .section-lead { color: var(--text-muted); max-width: 660px; font-size: 1.02rem; }
+
+    /* Hero Grid with 3D Interactive Showcase */
+    .hero {
+      padding: 4.5rem 0 5.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.2rem;
+      align-items: center;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .hero-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      padding: 0.55rem 1rem;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .hero-pill strong { color: var(--gold-light); }
+
+    /* 3D Rotating / Flipping Showcase Card */
+    .showcase-stage {
+      perspective: 1400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .flip-card {
+      width: 100%;
+      max-width: 430px;
+      height: 510px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 106, 0.38);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), 0 0 35px rgba(212, 175, 106, 0.16);
+      background: var(--bg-surface);
+    }
+    .flip-face img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .flip-card:hover .flip-face img { transform: scale(1.04); }
+    .flip-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13, 17, 23, 0.94) 8%, rgba(13, 17, 23, 0.25) 52%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.8rem;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #1A2330 0%, #0F141C 100%);
+      padding: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rotate-hint {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      background: rgba(212, 175, 106, 0.1);
+      border: 1px solid var(--border-glass);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Scroll Reveal + Rotating Entrance */
+    .reveal-rotate {
+      opacity: 0;
+      transform: translateY(34px) rotate(-1.6deg) scale(0.97);
+      transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-rotate.visible {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 2rem 0 2.4rem;
+    }
+    .filter-btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, #E6C786, #C59B48);
+      color: #11161D;
+      border-color: transparent;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(212, 175, 106, 0.3);
+    }
+
+    /* Services Bento & Tilt Cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.75rem;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s, box-shadow 0.35s;
+      transform-style: preserve-3d;
+    }
+    .service-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45), 0 0 24px rgba(212, 175, 106, 0.14);
+    }
+    .service-img-wrap {
+      position: relative;
+      height: 255px;
+      overflow: hidden;
+      background: #1C2532;
+    }
+    .service-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card:hover .service-img-wrap img {
+      transform: scale(1.08) rotate(1.2deg);
+    }
+    .badge-cert {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: rgba(13, 17, 23, 0.86);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+    .service-body {
+      padding: 1.6rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .service-body h3 { font-size: 1.55rem; color: var(--gold-light); }
+    .service-body p { color: var(--text-muted); font-size: 0.92rem; }
+
+    /* Highlight Banner for Fruit Pedikir */
+    .fruit-highlight {
+      margin-top: 2.4rem;
+      padding: 2rem;
+      border-radius: 24px;
+      background: linear-gradient(125deg, rgba(212, 175, 106, 0.14), rgba(246, 198, 190, 0.08));
+      border: 1px solid rgba(212, 175, 106, 0.4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    /* Interactive Drag / Swipe Rotating Carousel */
+    .carousel-wrapper {
+      position: relative;
+      margin-top: 2.2rem;
+      user-select: none;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 1rem 0.25rem 1.8rem;
+      cursor: grab;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-track.dragging { cursor: grabbing; scroll-behavior: auto; }
+    .slide-card {
+      flex: 0 0 300px;
+      height: 390px;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      scroll-snap-align: center;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-surface);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease, border-color 0.4s;
+    }
+    .slide-card.active-slide {
+      transform: scale(1.04) rotate(0deg);
+      border-color: var(--gold);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 25px rgba(212, 175, 106, 0.25);
+    }
+    .slide-card.tilt-left { transform: scale(0.95) rotate(-3deg); opacity: 0.85; }
+    .slide-card.tilt-right { transform: scale(0.95) rotate(3deg); opacity: 0.85; }
+    .slide-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .slide-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.25rem;
+      background: linear-gradient(to top, rgba(13,17,23,0.92), transparent);
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* About & Certificate Handover */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+    .glass-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 26px;
+      padding: 2.2rem;
+      backdrop-filter: blur(14px);
+    }
+    .reel-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.2rem;
+      padding: 1.6rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 106, 0.24);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+    .reel-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+
+    /* Partners Grid */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.2rem;
+    }
+    .partner-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 1.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s;
+    }
+    .partner-card:hover {
+      transform: translateY(-6px) rotate(1deg);
+      border-color: var(--gold);
+    }
+    .partner-logo-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(212, 175, 106, 0.45);
+      background: #FFFFFF;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.6s ease;
+    }
+    .partner-card:hover .partner-logo-circle { transform: rotate(360deg); }
+    .partner-logo-circle img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+
+    /* FAQ Accordion */
+    .faq-list { display: grid; gap: 1rem; margin-top: 2rem; }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      padding: 1.25rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-q span.icon { color: var(--gold); font-size: 1.3rem; transition: transform 0.3s ease; }
+    .faq-item.open .faq-q span.icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-item.open .faq-a { max-height: 220px; padding: 0 1.5rem 1.35rem; }
+
+    /* Contact & Map */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 1.4rem;
+    }
+    iframe.map-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      border: 0;
+      border-radius: 22px;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    /* Floating Quick Action Dock */
+    .floating-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .dock-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #11161D;
+      background: linear-gradient(135deg, #E6C786, #C59B48);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), 0 0 18px var(--gold-glow);
+      transition: transform 0.25s ease;
+    }
+    .dock-btn:hover { transform: scale(1.12) rotate(6deg); }
+
+    footer {
+      border-top: 1px solid var(--border-glass);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      nav.desktop-nav { display: none; }
+      .flip-card { height: 450px; }
+      .contact-links { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="lantern-glow"></div>
+  <div class="lantern-orb orb-1"></div>
+  <div class="lantern-orb orb-2"></div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <div class="brand-logo-box">
+          <img src="./images/logo.jpeg" onerror="this.onerror=null;this.src='./logo.jpeg';" alt="Akademija Milagro logo" />
+        </div>
+        <div>
+          <div class="brand-title">Akademija Milagro</div>
+          <div class="brand-sub">Salon lepote &amp; edukacije</div>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#usluge">Usluge</a>
+        <a href="#galerija">Galerija</a>
+        <a href="#edukacije">Edukacije &amp; O nama</a>
+        <a href="#partneri">Partneri</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:+38162226511" class="btn-magnetic btn-glass">062 22 65 11</a>
+        <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="btn-magnetic btn-gold">Zakaži termin</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="container">
+      <div class="hero">
+        <div class="reveal-rotate">
+          <div class="eyebrow"><span class="lantern-dot"></span> Novi Sad • Sime Šolaje 11</div>
+          <h1>Umetnost lepote i <span>sertifikovanih</span> edukacija.</h1>
+          <p class="section-lead" style="margin-top: 1.2rem;">
+            Dobrodošli u <strong>Akademiju Milagro</strong> — mesto gde se precizna estetika, vrhunska nega i stručno prenošenje znanja spajaju u jedinstveno iskustvo. Zakažite svoj termin u par klikova putem BloomMarks aplikacije ili nas kontaktirajte direktno.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem;">
+            <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="btn-magnetic btn-gold">
+              Zakaži preko BloomMarks-a →
+            </a>
+            <a href="https://www.instagram.com/akademijamilagro/" target="_blank" rel="noopener" class="btn-magnetic btn-glass">
+              Instagram @akademijamilagro
+            </a>
+          </div>
+          <div class="hero-badges">
+            <div class="hero-pill"><strong>Fruit &amp; Kart pedikir</strong> — jedni od 50 sertifikovanih u Srbiji</div>
+            <div class="hero-pill"><strong>Brzo online zakazivanje</strong> u par klikova</div>
+          </div>
+        </div>
+
+        <div class="showcase-stage reveal-rotate">
+          <div class="flip-card" id="heroFlipCard" title="Klikni da zarotiraš karticu">
+            <div class="flip-face">
+              <img src="./images/IMG_5097.jpeg" onerror="this.onerror=null;this.src='./IMG_5097.jpeg';" alt="Profesionalno šminkanje Akademija Milagro" />
+              <div class="flip-overlay">
+                <span class="eyebrow" style="width: fit-content; margin-bottom: 0.6rem;">Akademija Milagro</span>
+                <h3 style="font-size: 1.85rem; color: var(--gold-light);">Besprekoran izgled i pažnja</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.35rem;">Klikni na karticu za brze informacije i radno vreme.</p>
+              </div>
+            </div>
+            <div class="flip-face flip-back">
+              <div>
+                <div class="eyebrow">Brzi info</div>
+                <h3 style="font-size: 2rem; color: var(--gold-light); margin-bottom: 1rem;">Sime Šolaje 11, Novi Sad</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">
+                  Salon posluje putem aplikacije <strong>BloomMarks</strong> — svoj termin za manikir, pedikir, puder obrve ili šminkanje možete rezervisati u svega nekoliko klikova.
+                </p>
+                <ul style="list-style: none; display: grid; gap: 0.65rem; font-size: 0.9rem; color: var(--text-main);">
+                  <li>✦ Telefon / Viber / WhatsApp: <strong>062 22 65 11</strong></li>
+                  <li>✦ E-mail: <strong>akademijamialgro@gmail.com</strong></li>
+                  <li>✦ Instagram: <strong>@akademijamilagro</strong></li>
+                </ul>
+              </div>
+              <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="btn-magnetic btn-gold" style="width: 100%;">
+                Otvori BloomMarks zakazivanje
+              </a>
+            </div>
+          </div>
+          <button type="button" class="rotate-hint" id="flipTriggerBtn">↻ Klikni za rotaciju kartice</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- USLUGE -->
+    <section id="usluge" class="container">
+      <div class="reveal-rotate">
+        <div class="eyebrow"><span class="lantern-dot"></span> Tretmani &amp; nega</div>
+        <h2>Usluge salona Akademija Milagro</h2>
+        <p class="section-lead">Izaberite kategoriju i pogledajte radove iz našeg salona u Novom Sadu. Svaki tretman zakazuje se brzo i jednostavno.</p>
+      </div>
+
+      <div class="filter-bar reveal-rotate" id="serviceFilters">
+        <button class="filter-btn active" data-filter="all">Sve usluge</button>
+        <button class="filter-btn" data-filter="obrve-sminka">Puder obrve &amp; Šminkanje</button>
+        <button class="filter-btn" data-filter="nokti">Manikir &amp; Nokti</button>
+        <button class="filter-btn" data-filter="pedikir">Pedikir &amp; Fruit pedikir</button>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card tilt-card reveal-rotate" data-category="obrve-sminka">
+          <div class="service-img-wrap">
+            <img src="./images/IMG_5098.jpeg" onerror="this.onerror=null;this.src='./IMG_5098.jpeg';" alt="Puder obrve pre i posle" />
+            <span class="badge-cert">Pre &amp; Posle</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3>Puder obrve</h3>
+              <p>Prirodno senčenje i savršena simetrija obrva prilagođena crtama vašeg lica, uz dugotrajan i nežan efekat.</p>
+            </div>
+            <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="btn-magnetic btn-glass">Zakaži tretman →</a>
+          </div>
+        </article>
+
+        <article class="service-card tilt-card reveal-rotate" data-category="obrve-sminka">
+          <div class="service-img-wrap">
+            <img src="./images/IMG_5097.jpeg" onerror="this.onerror=null;this.src='./IMG_5097.jpeg';" alt="Profesionalno šminkanje" />
+            <span class="badge-cert">Makeup Studio</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3>Profesionalno šminkanje</h3>
+              <p>Svečano, večernje i dnevno šminkanje vrhunskom kozmetikom za besprekornu postojanost tokom celog dana i večeri.</p>
+            </div>
+            <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="btn-magnetic btn-glass">Zakaži šminkanje →</a>
+          </div>
+        </article>
+
+        <article class="service-card tilt-card reveal-rotate" data-category="nokti">
+          <div class="service-img-wrap">
+            <img src="./images/nokti-04.jpg" onerror="this.onerror=null;this.src='./nokti-04.jpg';" alt="Manikir i izlivanje noktiju" />
+            <span class="badge-cert">Manikir</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3>Manikir, gel lak &amp; ojačavanje</h3>
+              <p>Precizna obrada zanoktica, minimalistički nude tonovi, moderni french i dugotrajni sjaj po najvišim higijenskim standardima.</p>
+            </div>
+            <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="btn-magnetic btn-glass">Zakaži manikir →</a>
+          </div>
+        </article>
+
+        <article class="service-card tilt-card reveal-rotate" data-category="pedikir">
+          <div class="service-img-wrap">
+            <img src="./images/pedikir-02.webp" onerror="this.onerror=null;this.src='./pedikir-02.webp';" alt="Estetski i medicinski pedikir" />
+            <span class="badge-cert">Sertifikovani centar</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3>Estetski, Fruit &amp; Kart pedikir</h3>
+              <p>Kompletna nega stopala, uključujući napredni <strong>Fruit pedikir i Kart tretman</strong> — ponosni smo što smo <strong>jedni od 50 sertifikovanih u Srbiji</strong>.</p>
+            </div>
+            <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="btn-magnetic btn-glass">Zakaži pedikir →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="fruit-highlight reveal-rotate">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 0.5rem;">Ekskluzivno u Novom Sadu</div>
+          <h3 style="font-size: 1.75rem; color: var(--gold-light);">Fruit pedikir &amp; Kart pedikir</h3>
+          <p style="color: var(--text-muted); max-width: 680px; margin-top: 0.35rem;">
+            Akademija Milagro spada među <strong>jednih od 50 sertifikovanih salona u Srbiji</strong> za izvođenje profesionalnog Fruit i Kart pedikira — atraumatske nege stopala sa voćnim kiselinama za trenutnu mekoću i obnovu kože.
+          </p>
+        </div>
+        <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="btn-magnetic btn-gold">Rezerviši termin</a>
+      </div>
+    </section>
+
+    <!-- INTERAKTIVNA GALERIJA SA PREVLAČENJEM I ROTACIJOM -->
+    <section id="galerija" class="container">
+      <div class="reveal-rotate" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
+        <div>
+          <div class="eyebrow"><span class="lantern-dot"></span> Prevuci levo ili desno</div>
+          <h2>Galerija radova</h2>
+          <p class="section-lead">Prevuci prstom ili mišem preko kartica — fotografije se automatski naginju i fokusiraju u centru.</p>
+        </div>
+        <div style="display: flex; gap: 0.6rem;">
+          <button type="button" class="btn-magnetic btn-glass" id="prevSlideBtn" aria-label="Prethodna slika">←</button>
+          <button type="button" class="btn-magnetic btn-glass" id="nextSlideBtn" aria-label="Sledeća slika">→</button>
+        </div>
+      </div>
+
+      <div class="carousel-wrapper reveal-rotate">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="slide-card">
+            <img src="./images/IMG_5098.jpeg" onerror="this.onerror=null;this.src='./IMG_5098.jpeg';" alt="Puder obrve pre i posle" />
+            <div class="slide-caption">Puder obrve — Pre &amp; Posle</div>
+          </div>
+          <div class="slide-card">
+            <img src="./images/IMG_5097.jpeg" onerror="this.onerror=null;this.src='./IMG_5097.jpeg';" alt="Profesionalno šminkanje" />
+            <div class="slide-caption">Profesionalno šminkanje</div>
+          </div>
+          <div class="slide-card">
+            <img src="./images/nokti-04.jpg" onerror="this.onerror=null;this.src='./nokti-04.jpg';" alt="Plavi french manikir" />
+            <div class="slide-caption">Moderni French manikir</div>
+          </div>
+          <div class="slide-card">
+            <img src="./images/IMG_5985.jpeg" onerror="this.onerror=null;this.src='./IMG_5985.jpeg';" alt="Nude manikir" />
+            <div class="slide-caption">Nežni Nude gel lak</div>
+          </div>
+          <div class="slide-card">
+            <img src="./images/2022_12_13_13_57_IMG_8320.jpeg" onerror="this.onerror=null;this.src='./2022_12_13_13_57_IMG_8320.jpeg';" alt="Elegantni manikir" />
+            <div class="slide-caption">Klasična elegancija noktiju</div>
+          </div>
+          <div class="slide-card">
+            <img src="./images/IMG_2927.jpg" onerror="this.onerror=null;this.src='./IMG_2927.jpg';" alt="Tamni manikir visokog sjaja" />
+            <div class="slide-caption">Tamni sjaj &amp; precizna forma</div>
+          </div>
+          <div class="slide-card">
+            <img src="./images/pedikir-02.webp" onerror="this.onerror=null;this.src='./pedikir-02.webp';" alt="Pedikir Akademija Milagro" />
+            <div class="slide-caption">Profesionalni &amp; Fruit pedikir</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUKACIJE I URUČENJE SERTIFIKATA -->
+    <section id="edukacije" class="container">
+      <div class="about-grid">
+        <div class="glass-panel reveal-rotate">
+          <div class="eyebrow"><span class="lantern-dot"></span> Akademija &amp; Obuke</div>
+          <h2>Sertifikovane beauty edukacije</h2>
+          <p style="color: var(--text-muted); margin-top: 1rem;">
+            Pored svakodnevnog rada sa klijentima u salonu na adresi <strong>Sime Šolaje 11</strong>, Akademija Milagro organizuje individualne i grupne stručne obuke za buduće i postojeće beauty profesionalce.
+          </p>
+          <p style="color: var(--text-muted); margin-top: 0.9rem;">
+            Svaka polaznica prolazi detaljan teorijski i praktični rad na modelima, a po uspešnom završetku obuke dobija zvanični <strong>sertifikat Akademije Milagro</strong>.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.6rem;">
+            <a href="viber://chat?number=%2B38162226511" class="btn-magnetic btn-gold">Upit za obuke (Viber)</a>
+            <a href="https://wa.me/38162226511" target="_blank" rel="noopener" class="btn-magnetic btn-glass">WhatsApp 062 22 65 11</a>
+          </div>
+        </div>
+
+        <div class="glass-panel reveal-rotate" style="display: flex; flex-direction: column; gap: 1.2rem;">
+          <div class="reel-card">
+            <div>
+              <span class="eyebrow" style="margin-bottom: 0.5rem;">Uručenje sertifikata</span>
+              <h3 style="font-size: 1.55rem; color: var(--gold-light);">Uručenje sertifikata uspešno završenoj obuci</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.4rem;">
+                Pogledajte trenutak svečanog uručenja sertifikata polaznici koja je uspešno završila edukaciju u Akademiji Milagro.
+              </p>
+            </div>
+            <a href="https://www.instagram.com/reel/DO3GIFyDGRA/" target="_blank" rel="noopener" class="btn-magnetic btn-glass" style="width: fit-content;">
+              Pogledaj Instagram Reel →
+            </a>
+          </div>
+
+          <div class="reel-card">
+            <div>
+              <span class="eyebrow" style="margin-bottom: 0.5rem;">Atmosfera &amp; Rad</span>
+              <h3 style="font-size: 1.55rem; color: var(--gold-light);">Akademija Milagro u pokretu</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.4rem;">
+                Zavirite u naš rad, tretmane i svakodnevnu energiju na zvaničnom Instagram profilu.
+              </p>
+            </div>
+            <a href="https://www.instagram.com/reel/DQKzeerDI73/" target="_blank" rel="noopener" class="btn-magnetic btn-glass" style="width: fit-content;">
+              Pogledaj drugi Reel →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNERI -->
+    <section id="partneri" class="container">
+      <div class="reveal-rotate">
+        <div class="eyebrow"><span class="lantern-dot"></span> Saradnja &amp; Brendovi</div>
+        <h2>Partneri salona</h2>
+        <p class="section-lead">Sarađujemo sa proverenim brendovima i platformama koje našim klijentima obezbeđuju vrhunski kvalitet i lako zakazivanje.</p>
+      </div>
+
+      <div class="partners-grid">
+        <div class="partner-card reveal-rotate">
+          <div class="partner-logo-circle" style="background: #F4F4F4;">
+            <img src="./images/alexandar.png" onerror="this.onerror=null;this.src='./alexandar.png';" alt="Alexandar cosmetics logo" />
+          </div>
+          <h3 style="font-size: 1.45rem; color: var(--gold-light);">Alexandar cosmetics</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Profesionalna kozmetika i oprema za vrhunske rezultate tretmana.</p>
+        </div>
+
+        <div class="partner-card reveal-rotate">
+          <div class="partner-logo-circle" style="background: #0B3B24;">
+            <img src="./images/Bloomarks.jfif" onerror="this.onerror=null;this.src='./Bloomarks.jfif';" alt="BloomMarks logo" />
+          </div>
+          <h3 style="font-size: 1.45rem; color: var(--gold-light);">BloomMarks</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Zvanična aplikacija salona za online zakazivanje termina u par klikova.</p>
+          <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="btn-magnetic btn-glass" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Zakaži termin</a>
+        </div>
+
+        <div class="partner-card reveal-rotate">
+          <div class="partner-logo-circle" style="background: #1A0E5C;">
+            <img src="./images/svemir.png" onerror="this.onerror=null;this.src='./svemir.png';" alt="Svemir u čaši logo" />
+          </div>
+          <h3 style="font-size: 1.45rem; color: var(--gold-light);">Svemir u čaši</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Kreativni partner salona Akademija Milagro.</p>
+        </div>
+
+        <div class="partner-card reveal-rotate">
+          <div class="partner-logo-circle" style="background: #0B0B0B;">
+            <img src="./images/maderolux.png" onerror="this.onerror=null;this.src='./maderolux.png';" alt="Madero Lux NS logo" />
+          </div>
+          <h3 style="font-size: 1.45rem; color: var(--gold-light);">Madero Lux NS</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Partner salona u Novom Sadu (@maderoluxns).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container">
+      <div class="reveal-rotate">
+        <div class="eyebrow"><span class="lantern-dot"></span> Pitanja i odgovori</div>
+        <h2>Najčešća pitanja</h2>
+      </div>
+      <div class="faq-list reveal-rotate">
+        <div class="faq-item open">
+          <button class="faq-q" type="button">Kako mogu da zakažem termin u Akademiji Milagro? <span class="icon">+</span></button>
+          <div class="faq-a">Termin možete zakazati online u par klikova putem aplikacije BloomMarks na linku <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" style="color: var(--gold-light);">bloommarks.app/saloni/akademija-milagro</a>, ili pozivom / porukom na broj <strong>062 22 65 11</strong> (Viber / WhatsApp).</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Šta je posebno kod vašeg Fruit i Kart pedikira? <span class="icon">+</span></button>
+          <div class="faq-a">Akademija Milagro je jedan od svega <strong>50 sertifikovanih salona u Srbiji</strong> za izvođenje profesionalnog Fruit i Kart pedikira, koji bez agresivnog turpijanja dubinski obnavlja i omekšava kožu stopala.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Da li polaznice edukacija dobijaju sertifikat? <span class="icon">+</span></button>
+          <div class="faq-a">Da, nakon uspešno završene teorijske i praktične obuke u Akademiji Milagro, svakoj polaznici se svečano uručuje sertifikat.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">Gde se tačno nalazite? <span class="icon">+</span></button>
+          <div class="faq-a">Nalazimo se u Novom Sadu, na adresi <strong>Sime Šolaje 11</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="container">
+      <div class="reveal-rotate">
+        <div class="eyebrow"><span class="lantern-dot"></span> Posetite nas</div>
+        <h2>Kontakt &amp; Lokacija</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="glass-panel reveal-rotate">
+          <h3 style="font-size: 1.8rem; color: var(--gold-light); margin-bottom: 0.75rem;">Akademija Milagro</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+            Adresa: <strong style="color: var(--text-main);">Sime Šolaje 11, Novi Sad</strong><br />
+            Telefon: <a href="tel:+38162226511" style="color: var(--gold-light); text-decoration: none; font-weight: 600;">062 22 65 11</a><br />
+            E-mail: <a href="mailto:akademijamialgro@gmail.com" style="color: var(--gold-light); text-decoration: none;">akademijamialgro@gmail.com</a>
+          </p>
+
+          <div class="contact-links">
+            <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="btn-magnetic btn-gold">BloomMarks zakazivanje</a>
+            <a href="tel:+38162226511" class="btn-magnetic btn-glass">Pozovi 062 22 65 11</a>
+            <a href="viber://chat?number=%2B38162226511" class="btn-magnetic btn-glass">Viber poruka</a>
+            <a href="https://wa.me/38162226511" target="_blank" rel="noopener" class="btn-magnetic btn-glass">WhatsApp poruka</a>
+            <a href="https://www.instagram.com/akademijamilagro/" target="_blank" rel="noopener" class="btn-magnetic btn-glass">Instagram profil</a>
+            <a href="mailto:akademijamialgro@gmail.com" class="btn-magnetic btn-glass">Pošalji E-mail</a>
+          </div>
+        </div>
+
+        <div class="reveal-rotate">
+          <iframe
+            class="map-frame"
+            title="Mapa Akademija Milagro Sime Šolaje 11 Novi Sad"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Sime+%C5%A0olaje+11,+Novi+Sad&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-dock">
+    <a href="https://bloommarks.app/saloni/akademija-milagro" target="_blank" rel="noopener" class="dock-btn" title="Zakaži preko BloomMarks">BM</a>
+    <a href="https://wa.me/38162226511" target="_blank" rel="noopener" class="dock-btn" title="WhatsApp">WA</a>
+    <a href="viber://chat?number=%2B38162226511" class="dock-btn" title="Viber">VB</a>
+    <a href="tel:+38162226511" class="dock-btn" title="Pozovi 062 22 65 11">☎</a>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>Akademija Milagro</strong> — Sime Šolaje 11, Novi Sad • Tel: 062 22 65 11 • <a href="https://akademijamilagro.rs" style="color: var(--gold-light); text-decoration: none;">akademijamilagro.rs</a></p>
+  </footer>
+
+  <script>
+    // 1. Lantern cursor spotlight
+    const glow = document.getElementById('lantern-glow');
+    window.addEventListener('pointermove', (e) => {
+      glow.style.setProperty('--x', e.clientX + 'px');
+      glow.style.setProperty('--y', e.clientY + 'px');
+    });
+
+    // 2. Magnetic + Ripple button interactions
+    document.querySelectorAll('.btn-magnetic').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0, 0)';
+      });
+      btn.addEventListener('click', (e) => {
+        const circle = document.createElement('span');
+        const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+        const rect = btn.getBoundingClientRect();
+        circle.style.width = circle.style.height = `${diameter}px`;
+        circle.style.left = `${e.clientX - rect.left - diameter / 2}px`;
+        circle.style.top = `${e.clientY - rect.top - diameter / 2}px`;
+        circle.classList.add('ripple-circle');
+        const existing = btn.querySelector('.ripple-circle');
+        if (existing) existing.remove();
+        btn.appendChild(circle);
+      });
+    });
+
+    // 3. 3D Hero Card Flip
+    const flipCard = document.getElementById('heroFlipCard');
+    const flipBtn = document.getElementById('flipTriggerBtn');
+    const toggleFlip = () => flipCard.classList.toggle('is-flipped');
+    flipCard.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      toggleFlip();
+    });
+    flipBtn.addEventListener('click', toggleFlip);
+
+    // 4. 3D Tilt on Service Cards
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${px * 10}deg) rotateX(${-py * 10}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0)';
+      });
+    });
+
+    // 5. Service Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.filter;
+        serviceCards.forEach((card) => {
+          const match = cat === 'all' || card.dataset.category === cat;
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // 6. Drag / Swipe Rotating Carousel
+    const track = document.getElementById('carouselTrack');
+    const slides = Array.from(track.querySelectorAll('.slide-card'));
+    let isDown = false, startX = 0, scrollStart = 0;
+
+    function updateSlideRotation() {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      slides.forEach((slide) => {
+        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+        const diff = slideCenter - center;
+        slide.classList.remove('active-slide', 'tilt-left', 'tilt-right');
+        if (Math.abs(diff) < 160) {
+          slide.classList.add('active-slide');
+        } else if (diff < 0) {
+          slide.classList.add('tilt-left');
+        } else {
+          slide.classList.add('tilt-right');
+        }
+      });
+    }
+
+    track.addEventListener('pointerdown', (e) => {
+      isDown = true;
+      track.classList.add('dragging');
+      startX = e.pageX - track.offsetLeft;
+      scrollStart = track.scrollLeft;
+    });
+    window.addEventListener('pointerup', () => {
+      isDown = false;
+      track.classList.remove('dragging');
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      const walk = (x - startX) * 1.4;
+      track.scrollLeft = scrollStart - walk;
+    });
+    track.addEventListener('scroll', updateSlideRotation);
+    window.addEventListener('resize', updateSlideRotation);
+    updateSlideRotation();
+
+    document.getElementById('prevSlideBtn').addEventListener('click', () => {
+      track.scrollBy({ left: -320, behavior: 'smooth' });
+    });
+    document.getElementById('nextSlideBtn').addEventListener('click', () => {
+      track.scrollBy({ left: 320, behavior: 'smooth' });
+    });
+
+    // 7. FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    // 8. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal-rotate').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
